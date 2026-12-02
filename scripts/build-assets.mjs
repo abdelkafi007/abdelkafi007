@@ -17,16 +17,16 @@ const assetsDir = path.join(rootDir, 'assets');
 // CONFIGURATION & PLACEHOLDERS
 // ==========================================
 export const config = {
-  PUBLIC_REPOS: 11,
-  REPO_DIR_1: 'ssh-bruteforce-lab',
-  REPO_DIR_2: 'microjail',
-  REPO_DIR_3: 'cloud-iam',
+  PUBLIC_REPOS: 13,
+  REPO_DIR_1: 'nids-forensics',
+  REPO_DIR_2: 'cloud-iam',
+  REPO_DIR_3: 'microjail',
   REPO_DIR_4: 'sentinelsoc',
-  REPO_URL_1: 'https://github.com/abdelkafi007/SSH-Honeypot',
-  REPO_URL_2: 'https://github.com/abdelkafi007/microjail',
-  REPO_URL_3: 'https://github.com/abdelkafi007/cloud-iam-reachability-engine',
+  REPO_URL_1: 'https://github.com/abdelkafi007/NIDS-Forensics-Lab',
+  REPO_URL_2: 'https://github.com/abdelkafi007/cloud-iam-reachability-engine',
+  REPO_URL_3: 'https://github.com/abdelkafi007/microjail',
   REPO_URL_4: 'https://github.com/abdelkafi007/SentinelSOC',
-  SENTINELSOC_STACK: 'Python, SIEM, auth.log, Linux',
+  SENTINELSOC_STACK: 'Wazuh, Docker, XML, Linux',
   THM_VALUE: 'Top 10%',
   THM_SUBLABEL: 'global ranking',
   HTB_VALUE: 'Level 13',
@@ -38,13 +38,13 @@ export const config = {
 // Default fallback activity data if offline or API unavailable
 const fallbackActivity = {
   repoCount: config.PUBLIC_REPOS,
-  lastPushRelative: 'yesterday',
+  lastPushRelative: '2 weeks ago',
   repos: [
-    { name: 'portfolio', relative: '2 days ago' },
-    { name: 'SSH-Honeypot', relative: '3 days ago' },
-    { name: 'microjail', relative: '2 weeks ago' },
-    { name: 'cloud-iam-reachability-engine', relative: '3 weeks ago' },
-    { name: 'End-to-End-SSH-Brute-Force-Detection-Lab', relative: '1 month ago' },
+    { name: 'NIDS-Forensics-Lab', relative: '2 weeks ago' },
+    { name: 'RPCTF2026', relative: '1 month ago' },
+    { name: 'portfolio', relative: '1 month ago' },
+    { name: 'SSH-Honeypot', relative: '1 month ago' },
+    { name: 'microjail', relative: '1 month ago' },
   ],
 };
 
@@ -79,7 +79,7 @@ function truncateString(str, maxLen = 40) {
 
 function fetchGitHubRepos() {
   return new Promise((resolve, reject) => {
-    const url = 'https://api.github.com/users/abdelkafi007/repos?sort=pushed&per_page=15';
+    const url = 'https://api.github.com/users/abdelkafi007/repos?sort=pushed&per_page=100';
     const headers = {
       'User-Agent': 'abdelkafi007-profile-sync',
       Accept: 'application/vnd.github.v3+json',
@@ -121,7 +121,7 @@ function fetchGitHubRepos() {
 // SVG GENERATOR FUNCTIONS
 // ==========================================
 
-export function generateBanner() {
+export function generateBanner(repoCount = config.PUBLIC_REPOS) {
   const prng = mulberry32(7);
   const stars = [];
 
@@ -233,7 +233,7 @@ ${starElements}
     <text x="32" y="52" font-family="${tokens.fonts.sans}" font-size="28" font-weight="600" fill="${tokens.colors.textBright}">Oumnih Abdelkafi</text>
     <text x="32" y="74" font-family="${tokens.fonts.sans}" font-size="13" font-weight="400" fill="${tokens.colors.muted2}">Cybersecurity Engineering — ENSAO &apos;29</text>
     <text x="32" y="94" font-family="${tokens.fonts.mono}" font-size="11" font-weight="400" fill="${tokens.colors.muted}">Morocco</text>
-    <text x="32" y="110" font-family="${tokens.fonts.mono}" font-size="11" font-weight="400" fill="${tokens.colors.muted}">${config.PUBLIC_REPOS} public repos · open to internships</text>
+    <text x="32" y="110" font-family="${tokens.fonts.mono}" font-size="11" font-weight="400" fill="${tokens.colors.muted}">${repoCount} public repos · open to internships</text>
   </g>
   <!-- Server racks -->
 ${rackElements}
@@ -255,17 +255,17 @@ export function generateTerminal() {
     <!-- Typing clipPaths for command lines -->
     <clipPath id="clipL1">
       <rect class="cmd-clip" x="28" y="64" width="780" height="24">
-        <animate attributeName="width" from="0" to="780" dur="0.9s" begin="0.5s" fill="freeze" calcMode="linear"/>
+        <animate attributeName="width" from="0" to="780" dur="0.45s" begin="0.2s" fill="freeze" calcMode="linear"/>
       </rect>
     </clipPath>
     <clipPath id="clipL3">
       <rect class="cmd-clip" x="28" y="122" width="780" height="24">
-        <animate attributeName="width" from="0" to="780" dur="1.2s" begin="2.2s" fill="freeze" calcMode="linear"/>
+        <animate attributeName="width" from="0" to="780" dur="0.55s" begin="1.0s" fill="freeze" calcMode="linear"/>
       </rect>
     </clipPath>
     <clipPath id="clipL5">
       <rect class="cmd-clip" x="28" y="180" width="780" height="24">
-        <animate attributeName="width" from="0" to="780" dur="1.0s" begin="4.2s" fill="freeze" calcMode="linear"/>
+        <animate attributeName="width" from="0" to="780" dur="0.5s" begin="1.9s" fill="freeze" calcMode="linear"/>
       </rect>
     </clipPath>
   </defs>
@@ -289,35 +289,35 @@ export function generateTerminal() {
     <text x="415" y="28" font-family="${tokens.fonts.mono}" font-size="11" fill="${tokens.colors.muted}" text-anchor="middle">guest@oumnih:~</text>
   </g>
   <!-- Terminal body -->
-  <!-- Line 1: whoami (types 0.5s - 1.4s) -->
+  <!-- Line 1: whoami -->
   <g clip-path="url(#clipL1)">
     <text x="28" y="80" font-family="${tokens.fonts.mono}" font-size="13" xml:space="preserve"><tspan fill="${tokens.colors.accent}">oumnih@ensao</tspan><tspan fill="${tokens.colors.muted}">:~$ </tspan><tspan fill="${tokens.colors.text}">whoami</tspan></text>
   </g>
-  <!-- Line 2: whoami output (fades in at 1.6s) -->
+  <!-- Line 2: whoami output -->
   <text class="fade-item" x="28" y="104" font-family="${tokens.fonts.mono}" font-size="13" opacity="1">
-    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.6s" fill="freeze"/>
+    <animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="0.7s" fill="freeze"/>
     <tspan fill="${tokens.colors.muted2}">&gt; Cybersecurity engineering student, ENSAO &apos;29</tspan>
   </text>
-  <!-- Line 3: cat focus.txt (types 2.2s - 3.4s) -->
+  <!-- Line 3: cat focus.txt -->
   <g clip-path="url(#clipL3)">
     <text x="28" y="138" font-family="${tokens.fonts.mono}" font-size="13" xml:space="preserve"><tspan fill="${tokens.colors.accent}">oumnih@ensao</tspan><tspan fill="${tokens.colors.muted}">:~$ </tspan><tspan fill="${tokens.colors.text}">cat focus.txt</tspan></text>
   </g>
-  <!-- Line 4: focus output (fades in at 3.6s) -->
+  <!-- Line 4: focus output -->
   <text class="fade-item" x="28" y="162" font-family="${tokens.fonts.mono}" font-size="13" opacity="1">
-    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="3.6s" fill="freeze"/>
-    <tspan fill="${tokens.colors.muted2}">&gt; offensive security · threat detection · infrastructure hardening</tspan>
+    <animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="1.6s" fill="freeze"/>
+    <tspan fill="${tokens.colors.muted2}">&gt; detection engineering · Linux internals · cloud security</tspan>
   </text>
-  <!-- Line 5: ls projects/ (types 4.2s - 5.2s) -->
+  <!-- Line 5: ls projects/ -->
   <g clip-path="url(#clipL5)">
     <text x="28" y="196" font-family="${tokens.fonts.mono}" font-size="13" xml:space="preserve"><tspan fill="${tokens.colors.accent}">oumnih@ensao</tspan><tspan fill="${tokens.colors.muted}">:~$ </tspan><tspan fill="${tokens.colors.text}">ls projects/</tspan></text>
   </g>
-  <!-- Line 6: projects output (fades in at 5.4s) -->
-  <text class="fade-item" x="28" y="220" font-family="${tokens.fonts.mono}" font-size="13" opacity="1" xml:space="preserve"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="5.4s" fill="freeze"/><tspan fill="${tokens.colors.text}">${esc(line6Text)}</tspan></text>
-  <!-- Terminal block cursor after line 6 (appears at 6s, blinks 1s cycle) -->
+  <!-- Line 6: projects output -->
+  <text class="fade-item" x="28" y="220" font-family="${tokens.fonts.mono}" font-size="13" opacity="1" xml:space="preserve"><animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="2.45s" fill="freeze"/><tspan fill="${tokens.colors.text}">${esc(line6Text)}</tspan></text>
+  <!-- Terminal block cursor after line 6 -->
   <rect class="term-cursor" x="${cursorX}" y="208" width="8" height="15" fill="${tokens.colors.accent}" opacity="1">
-    <set attributeName="visibility" to="hidden" begin="0s" dur="6s"/>
-    <set attributeName="visibility" to="visible" begin="6s"/>
-    <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1s" begin="6s" calcMode="discrete" repeatCount="indefinite"/>
+    <set attributeName="visibility" to="hidden" begin="0s" dur="2.7s"/>
+    <set attributeName="visibility" to="visible" begin="2.7s"/>
+    <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1s" begin="2.7s" calcMode="discrete" repeatCount="indefinite"/>
   </rect>
 </svg>`;
 }
@@ -372,10 +372,10 @@ ${chipElements}
 
 export function generateStack() {
   const categories = [
-    { label: 'SYSTEMS', chips: ['Linux', 'Bash', 'systemd', 'iptables', 'SSH'] },
-    { label: 'LANGUAGES', chips: ['Python', 'Node.js', 'Express'] },
-    { label: 'SECURITY', chips: ['Log analysis', 'SIEM', 'Threat hunting', 'CTFs', 'RCON'] },
-    { label: 'TOOLING', chips: ['Git', 'GitHub', 'Docker'] },
+    { label: 'SYSTEMS', chips: ['Linux', 'Namespaces', 'systemd', 'nftables', 'KVM / libvirt'] },
+    { label: 'LANGUAGES', chips: ['C', 'Python', 'Bash', 'TypeScript', 'JavaScript'] },
+    { label: 'SECURITY', chips: ['Suricata', 'Zeek', 'Wazuh SIEM', 'Wireshark', 'AWS IAM', 'Cowrie'] },
+    { label: 'TOOLING', chips: ['Docker', 'Terraform', 'Git', 'Ghidra', 'GDB'] },
   ];
 
   const rowElements = categories.map((cat, rowIdx) => {
@@ -548,7 +548,7 @@ export async function buildAll() {
   const sentinelSocChips = config.SENTINELSOC_STACK.split(',').map((s) => s.trim()).filter(Boolean);
 
   const assets = [
-    { name: 'banner.svg', content: generateBanner() },
+    { name: 'banner.svg', content: generateBanner(activityData.repoCount) },
     { name: 'terminal.svg', content: generateTerminal() },
     { name: 'label-projects.svg', content: generateLabel('projects', '// projects') },
     { name: 'label-stack.svg', content: generateLabel('stack', '// stack') },
@@ -558,30 +558,30 @@ export async function buildAll() {
       name: 'card-1.svg',
       content: generateCard(
         '01',
-        'SSH Brute-Force Detection Lab',
-        'Log analysis, auth.log parsing and automated IP',
-        'blocking with dynamic iptables rules.',
-        ['Bash', 'Linux', 'iptables', 'SSH']
+        'NIDS & Traffic Forensics Lab',
+        'Suricata 8 & Zeek 9 passive tap lab with custom',
+        'MITRE ATT&CK rules and Wireshark payload carving.',
+        ['Suricata', 'Zeek', 'AF-PACKET', 'Wireshark']
       ),
     },
     {
       name: 'card-2.svg',
       content: generateCard(
         '02',
-        'Microjail Container Runtime',
-        'Minimal OCI-inspired Linux container runtime in C using',
-        'namespaces, pivot_root, cgroups v2, and seccomp-BPF.',
-        ['C', 'Linux', 'cgroups', 'seccomp']
+        'Cloud IAM Reachability Engine',
+        'Directed graph BFS analyzer for multi-hop AWS IAM',
+        'escalation paths and least-privilege policy output.',
+        ['Python', 'AWS IAM', 'Terraform', 'Moto']
       ),
     },
     {
       name: 'card-3.svg',
       content: generateCard(
         '03',
-        'Cloud IAM Reachability Engine',
-        'Directed attack graph analyzer and telemetry fusion',
-        'engine for multi-hop AWS IAM privilege escalation.',
-        ['Python', 'AWS IAM', 'Terraform', 'Graphs']
+        'Microjail Container Runtime',
+        'Minimal Linux container runtime in C using',
+        'namespaces, pivot_root, cgroups v2, and seccomp.',
+        ['C', 'Linux', 'cgroups', 'seccomp']
       ),
     },
     {
@@ -589,8 +589,8 @@ export async function buildAll() {
       content: generateCard(
         '04',
         'SentinelSOC',
-        'SIEM and threat-hunting project for detection',
-        'engineering and infrastructure monitoring.',
+        'Dockerized Wazuh SIEM lab with custom XML rules',
+        'for high-frequency SSH brute-force detection.',
         sentinelSocChips
       ),
     },
